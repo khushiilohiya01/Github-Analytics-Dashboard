@@ -1,6 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Layout from "./components/layout/Layout.jsx";
+import RequireAuth from "./components/layout/RequireAuth.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
@@ -13,6 +15,7 @@ const router = createBrowserRouter([
       { path: "/", element: <HomePage /> },
       { path: "/login", element: <LoginPage /> },
       { path: "/register", element: <RegisterPage /> },
+      { element: <RequireAuth />, children: [{ path: "/dashboard", element: <DashboardPage /> }] },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

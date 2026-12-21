@@ -1,0 +1,130 @@
+/* Dashboard. The score ring, breakdown and task rows use the styles in report.css. */
+
+.dashboard {
+  padding-top: 44px;
+}
+
+/* Focus only moves here from code, so it needs no outline */
+.dashboard h1:focus {
+  outline: none;
+}
+
+.dashboard-intro {
+  max-width: 60ch;
+  padding: 32px 0;
+}
+
+.dashboard-intro h2,
+.scan-panel h2 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-intro p + .button,
+.dashboard-intro h2 + p {
+  margin-top: 12px;
+}
+
+.dashboard .summary {
+  padding-top: 32px;
+}
+
+.scan-panel {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.scan-panel .field-hint {
+  margin-top: 0;
+}
+
+.scan-result {
+  padding: 12px 16px;
+  border-left: 3px solid var(--good);
+  background: var(--bg-2);
+}
+
+.scan-error {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.scan-panel details p {
+  margin-top: 10px;
+}
+
+.scan-panel summary {
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.track-form {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.track-form .form-field {
+  width: min(360px, 100%);
+}
+
+.section-intro {
+  max-width: 65ch;
+  margin-bottom: 20px;
+  color: var(--ink-2);
+}
+
+.completed-title {
+  margin: 28px 0 14px;
+  font-family: var(--display);
+  font-size: 1.3rem;
+}
+
+.history {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.history th {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.history th,
+.history td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.history-score {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@media (max-width: 560px) {
+  .dashboard {
+    padding-top: 32px;
+  }
+
+  .history td {
+    font-size: 0.9rem;
+  }
+
+  .history .history-score {
+    font-size: 1.4rem;
+  }
+}

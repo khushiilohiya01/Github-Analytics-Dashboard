@@ -1,3 +1,4 @@
+import { formatPoints } from "../../utils/format.js";
 import Section from "./Section.jsx";
 
 const MAX_DETAIL_LENGTH = 240;
@@ -23,7 +24,7 @@ export default function CheckList({ checks }) {
         {checks.map(({ id, title, detail, passed, current, target, pointsAvailable }) => (
           <li key={id} className={passed ? "check check-passed" : "check"}>
             <p className="check-result">
-              {passed ? "Passed" : `+${pointsAvailable} ${pointsAvailable === 1 ? "point" : "points"}`}
+              {passed ? "Passed" : formatPoints(pointsAvailable)}
             </p>
             <div>
               <h3>{title}</h3>

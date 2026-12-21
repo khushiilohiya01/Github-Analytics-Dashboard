@@ -5,6 +5,7 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/forms.css";
 import "./styles/report.css";
+import "./styles/dashboard.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

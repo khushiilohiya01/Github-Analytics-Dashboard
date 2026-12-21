@@ -4,7 +4,7 @@ import Languages from "./Languages.jsx";
 import ProfileSummary from "./ProfileSummary.jsx";
 import RepoList from "./RepoList.jsx";
 import ShowcaseRepos from "./ShowcaseRepos.jsx";
-import SignupPrompt from "./SignupPrompt.jsx";
+import TrackPrompt from "./TrackPrompt.jsx";
 
 export default function Report({ report }) {
   const { metrics } = report;
@@ -19,7 +19,7 @@ export default function Report({ report }) {
           pushed ones were loaded. Stars, forks and languages leave out the rest.
         </p>
       )}
-      <SignupPrompt />
+      <TrackPrompt username={report.profile.username} />
       <Breakdown breakdown={report.breakdown} />
       <CheckList checks={report.checks} />
       <Languages languages={report.languages} />

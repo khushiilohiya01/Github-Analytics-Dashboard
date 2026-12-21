@@ -122,7 +122,8 @@ ol {
   background: var(--accent);
 }
 
-.button:disabled {
+.button:disabled,
+.button[aria-disabled="true"] {
   background: var(--muted);
   cursor: progress;
 }
@@ -154,6 +155,10 @@ ol {
   margin-top: 16px;
   color: var(--ink-2);
   font-size: 1.1rem;
+}
+
+.message-page .button {
+  margin-top: 24px;
 }
 
 /* Header */
@@ -210,6 +215,11 @@ ol {
   color: var(--ink);
 }
 
+.main-nav {
+  display: flex;
+  gap: 20px;
+}
+
 .account {
   display: flex;
   align-items: center;
@@ -224,6 +234,11 @@ ol {
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.account-problem {
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .theme-button {

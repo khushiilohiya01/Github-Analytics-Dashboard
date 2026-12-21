@@ -1,7 +1,8 @@
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import AuthForm from "../components/forms/AuthForm.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
+import { readReturnPath } from "../utils/returnPath.js";
 
 const FIELDS = [
   { name: "email", label: "Email", type: "email", autoComplete: "email" },
@@ -11,9 +12,10 @@ const FIELDS = [
 export default function LoginPage() {
   usePageTitle("Log in");
   const { user, login } = useAuth();
+  const [searchParams] = useSearchParams();
 
   // Also runs right after a successful login
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={readReturnPath(searchParams)} replace />;
 
   return (
     <div className="form-page">
@@ -23,7 +25,7 @@ export default function LoginPage() {
       <AuthForm fields={FIELDS} submitLabel="Log in" sendingLabel="Logging in…" onSubmit={login} />
       <p>
         New here?{" "}
-        <Link className="text-link" to="/register">
+        <Link className="text-link" to={{ pathname: "/register", search: searchParams.toString() }}>
           Create an account
         </Link>
       </p>

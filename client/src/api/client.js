@@ -64,3 +64,34 @@ export async function login(details) {
 export async function logout() {
   await request("/auth/logout", { method: "POST" });
 }
+
+// Chooses the one GitHub profile that the user tracks, and returns its username
+export async function trackProfile(username) {
+  return (await request("/tracked-profile", { method: "PUT", body: { username } })).githubUsername;
+}
+
+// Scans the tracked profile and saves the result
+export function createScan() {
+  return request("/scans", { method: "POST" });
+}
+
+// Scores can only be compared when the same scoring rules made them. The scan list leaves out the
+// version of the rules, but versions only go up, so checking the newest and oldest scan is enough.
+async function haveSameScoring(scans, signal) {
+  if (scans.length < 2) return true;
+  const [newest, oldest] = await Promise.all(
+    [scans[0], scans.at(-1)].map(({ id }) => request(`/scans/${id}`, { signal })),
+  );
+  return newest.scan.scoringVersion === oldest.scan.scoringVersion;
+}
+
+// Everything the dashboard shows. The user is loaded again too, because another
+// browser tab may have changed the tracked profile or logged in as someone else.
+export async function getDashboard(signal) {
+  const [{ user }, { scans }, { tasks }] = await Promise.all([
+    request("/auth/me", { signal }),
+    request("/scans", { signal }),
+    request("/tasks", { signal }),
+  ]);
+  return { user, scans, tasks, isComparable: await haveSameScoring(scans, signal) };
+}
