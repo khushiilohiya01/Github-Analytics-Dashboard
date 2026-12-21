@@ -2,14 +2,29 @@ import express from "express";
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import app from "../src/app.js";
+import { isDatabaseConnected } from "../src/config/db.js";
 import { errorHandler } from "../src/middleware/errors.js";
 
+// Replace the database module with a fake, so the tests never use a real database
+vi.mock("../src/config/db.js", () => ({ isDatabaseConnected: vi.fn() }));
+
 describe("app", () => {
-  it("reports that the server is healthy", async () => {
+  it("reports that the server is healthy when the database is connected", async () => {
+    isDatabaseConnected.mockReturnValue(true);
+
     const res = await request(app).get("/api/health");
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ status: "ok" });
+    expect(res.body).toEqual({ status: "ok", database: "connected" });
+  });
+
+  it("returns 503 when the database is disconnected", async () => {
+    isDatabaseConnected.mockReturnValue(false);
+
+    const res = await request(app).get("/api/health");
+
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({ status: "error", database: "disconnected" });
   });
 
   it("returns a JSON 404 for unknown routes", async () => {
