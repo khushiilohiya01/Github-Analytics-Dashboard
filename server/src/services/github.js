@@ -118,12 +118,17 @@ async function addReadmeSize(repo) {
   repo.readmeBytes = readme?.size ?? 0;
 }
 
+// Returns GitHub's own details for a user, or fails with a 404 if there is no such user
+export async function findGitHubUser(username) {
+  const profile = await getFromGitHub(`/users/${username}`);
+  if (!profile) throw new HttpError(404, "GitHub user not found");
+  return profile;
+}
+
 // Collects everything a scan needs. If any request fails, the whole scan fails,
 // because missing data would unfairly lower the score.
 export async function fetchGitHubData(username) {
-  const profile = await getFromGitHub(`/users/${username}`);
-  if (!profile) throw new HttpError(404, "GitHub user not found");
-
+  const profile = await findGitHubUser(username);
   const repos = await fetchRepos(username, profile.public_repos);
   await Promise.all(selectShowcase(repos).map(addReadmeSize));
 

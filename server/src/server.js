@@ -6,6 +6,8 @@ import {
   setDnsServers,
 } from "./config/db.js";
 import GithubCache from "./models/GithubCache.js";
+import Scan from "./models/Scan.js";
+import Task from "./models/Task.js";
 import User from "./models/User.js";
 
 const port = process.env.PORT || 5000;
@@ -36,8 +38,8 @@ try {
 
 try {
   await connectDatabase(uri);
-  // Wait until the database rules (unique emails, cache expiry) are ready before accepting requests
-  await Promise.all([User.init(), GithubCache.init()]);
+  // Wait until the database rules (unique emails and tasks, cache expiry) are ready before accepting requests
+  await Promise.all([User.init(), GithubCache.init(), Scan.init(), Task.init()]);
   console.log("Database connected");
 } catch (error) {
   console.error(`Could not connect to the database. ${describeConnectionError(error)}`);

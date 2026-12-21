@@ -2,9 +2,9 @@ import bcrypt from "bcryptjs";
 import User from "../models/User.js";
 import { clearAuthCookie, setAuthCookie } from "../utils/authToken.js";
 import { HttpError } from "../utils/httpError.js";
+import { DUPLICATE_KEY } from "../utils/mongoErrors.js";
 
 const HASH_ROUNDS = 12;
-const DUPLICATE_KEY = 11000; // MongoDB's code for breaking a "unique" rule
 
 // Compared against when the email is unknown, so both kinds of failed login take
 // the same time and nobody can use the delay to find out which emails exist
@@ -12,7 +12,8 @@ const UNKNOWN_USER_HASH = bcrypt.hashSync("no such user", HASH_ROUNDS);
 
 // The only user details that may leave the server
 function publicUser(user) {
-  return { id: user.id, name: user.name, email: user.email };
+  // "githubUsername" is left out of the JSON until the user tracks a profile
+  return { id: user.id, name: user.name, email: user.email, githubUsername: user.githubUsername };
 }
 
 export async function register(req, res) {
