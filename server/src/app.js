@@ -3,6 +3,7 @@ import express from "express";
 import { isDatabaseConnected } from "./config/db.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import authRoutes from "./routes/authRoutes.js";
+import profileRoutes from "./routes/profileRoutes.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/profiles", profileRoutes);
 
 // These must stay last: they handle anything the routes above did not
 app.use(notFound);

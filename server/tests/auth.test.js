@@ -1,30 +1,19 @@
 import jwt from "jsonwebtoken";
-import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
 import request from "supertest";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import app from "../src/app.js";
-import { connectDatabase, disconnectDatabase } from "../src/config/db.js";
 import { authLimitStore } from "../src/middleware/rateLimit.js";
 import User from "../src/models/User.js";
+import { useTestDatabase } from "./helpers/database.js";
 
 const TEST_SECRET = "a-secret-that-is-only-used-in-tests";
 const ada = { name: "Ada", email: "ada@example.com", password: "correct horse" };
 
-let mongo;
+useTestDatabase(User);
 
-// A temporary database in memory, so the real one is never used.
-// The long timeouts are for the first run, which may download MongoDB and starts slowly.
-beforeAll(async () => {
+beforeAll(() => {
   process.env.JWT_SECRET = TEST_SECRET;
-  mongo = await MongoMemoryServer.create({ instance: { launchTimeout: 60000 } });
-  await connectDatabase(mongo.getUri());
-  await User.init();
-}, 300000);
-
-afterAll(async () => {
-  await disconnectDatabase();
-  await mongo?.stop();
 });
 
 beforeEach(async () => {

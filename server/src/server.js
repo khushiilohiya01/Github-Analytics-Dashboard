@@ -5,6 +5,7 @@ import {
   disconnectDatabase,
   setDnsServers,
 } from "./config/db.js";
+import GithubCache from "./models/GithubCache.js";
 import User from "./models/User.js";
 
 const port = process.env.PORT || 5000;
@@ -21,6 +22,11 @@ if (!jwtSecret || jwtSecret.length < 32) {
   process.exit(1);
 }
 
+if (!process.env.GITHUB_TOKEN) {
+  console.error("GITHUB_TOKEN is missing. Add it to server/.env (see .env.example).");
+  process.exit(1);
+}
+
 try {
   setDnsServers(process.env.DNS_SERVERS);
 } catch (error) {
@@ -30,8 +36,8 @@ try {
 
 try {
   await connectDatabase(uri);
-  // Wait until the "unique email" rule is ready before accepting sign ups
-  await User.init();
+  // Wait until the database rules (unique emails, cache expiry) are ready before accepting requests
+  await Promise.all([User.init(), GithubCache.init()]);
   console.log("Database connected");
 } catch (error) {
   console.error(`Could not connect to the database. ${describeConnectionError(error)}`);

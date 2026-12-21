@@ -1,3 +1,5 @@
+import { HttpError } from "../utils/httpError.js";
+
 export function notFound(req, res) {
   res.status(404).json({ error: { message: "Route not found" } });
 }
@@ -12,7 +14,8 @@ export function errorHandler(err, req, res, next) {
   }
 
   const status = err.status || 500;
-  if (status >= 500) {
+  // An HttpError message was written for visitors, so it is safe to show
+  if (status >= 500 && !(err instanceof HttpError)) {
     // Log the details here; the visitor only gets a general message
     console.error(err);
     return res.status(status).json({ error: { message: "Something went wrong" } });
