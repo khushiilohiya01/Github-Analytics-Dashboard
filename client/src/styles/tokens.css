@@ -1,0 +1,62 @@
+/* Editorial look: paper and ink with a rust accent. Light is the default theme.
+   Text colours have a contrast of at least 4.5:1 on both backgrounds. */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f2ede3;
+  --bg-2: #e9e2d4;
+  --ink: #1c1813;
+  --ink-2: #4b4339;
+  --muted: #645a4d;
+  --rule: rgba(28, 24, 19, 0.14);
+  --rule-strong: rgba(28, 24, 19, 0.55);
+
+  --accent: #ad3808;
+  --good: #2a6148;
+  --warn: #7d4d08;
+  --warn-soft: rgba(183, 121, 31, 0.12);
+  --bad: #b42318;
+  --marker: #ffe07a;
+  --grain-opacity: 0.08;
+
+  --lang-1: #c2410c;
+  --lang-2: #2b4acb;
+  --lang-3: #2f6b4f;
+  --lang-4: #c9a227;
+  --lang-5: #8e3b6e;
+  --lang-6: #857a6b;
+
+  --display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --label: "Playfair Display", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #15120e;
+  --bg-2: #1e1a15;
+  --ink: #eee7da;
+  --ink-2: #c9bfae;
+  --muted: #a0968a;
+  --rule: rgba(238, 231, 218, 0.13);
+  --rule-strong: rgba(238, 231, 218, 0.45);
+
+  --accent: #f0773a;
+  --good: #6bc79a;
+  --warn: #e3b341;
+  --warn-soft: rgba(227, 179, 65, 0.14);
+  --bad: #f2766b;
+  --marker: rgba(227, 179, 65, 0.32);
+  --grain-opacity: 0.06;
+
+  --lang-1: #f0773a;
+  --lang-2: #8fa3ff;
+  --lang-3: #6bc79a;
+  --lang-4: #e3b341;
+  --lang-5: #d48bb8;
+  --lang-6: #8e8475;
+}
