@@ -5,12 +5,19 @@ import {
   disconnectDatabase,
   setDnsServers,
 } from "./config/db.js";
+import User from "./models/User.js";
 
 const port = process.env.PORT || 5000;
 const uri = process.env.MONGODB_URI;
+const jwtSecret = process.env.JWT_SECRET;
 
 if (!uri) {
   console.error("MONGODB_URI is missing. Add it to server/.env (see .env.example).");
+  process.exit(1);
+}
+
+if (!jwtSecret || jwtSecret.length < 32) {
+  console.error("JWT_SECRET must have at least 32 characters. Add it to server/.env (see .env.example).");
   process.exit(1);
 }
 
@@ -23,6 +30,8 @@ try {
 
 try {
   await connectDatabase(uri);
+  // Wait until the "unique email" rule is ready before accepting sign ups
+  await User.init();
   console.log("Database connected");
 } catch (error) {
   console.error(`Could not connect to the database. ${describeConnectionError(error)}`);

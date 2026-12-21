@@ -18,5 +18,6 @@ export function errorHandler(err, req, res, next) {
     return res.status(status).json({ error: { message: "Something went wrong" } });
   }
 
-  res.status(status).json({ error: { message: err.message } });
+  // "fields" is left out of the JSON when it is undefined
+  res.status(status).json({ error: { message: err.message, fields: err.fields } });
 }

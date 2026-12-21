@@ -1,10 +1,13 @@
+import cookieParser from "cookie-parser";
 import express from "express";
 import { isDatabaseConnected } from "./config/db.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.get("/api/health", (req, res) => {
   if (!isDatabaseConnected()) {
@@ -13,6 +16,8 @@ app.get("/api/health", (req, res) => {
 
   res.json({ status: "ok", database: "connected" });
 });
+
+app.use("/api/auth", authRoutes);
 
 // These must stay last: they handle anything the routes above did not
 app.use(notFound);
