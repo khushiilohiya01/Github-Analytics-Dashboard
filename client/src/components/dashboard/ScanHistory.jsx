@@ -1,5 +1,6 @@
 import { formatChange, formatDateTime } from "../../utils/format.js";
 import Section from "../report/Section.jsx";
+import ScoreHistoryChart from "./ScoreHistoryChart.jsx";
 
 const MAX_SCANS = 50; // The server sends at most this many
 
@@ -21,6 +22,7 @@ export default function ScanHistory({ scans, isComparable }) {
           The scoring rules changed during this time, so these scores can&apos;t be compared with each other.
         </p>
       )}
+      <ScoreHistoryChart scans={scans} isComparable={isComparable} />
       <table className="history">
         <thead>
           <tr>
