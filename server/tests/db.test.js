@@ -39,6 +39,17 @@ describe("describeConnectionError", () => {
     expect(text).not.toContain("secret");
   });
 
+  it("explains an invalid DNS_SERVERS setting", () => {
+    const error = (() => {
+      try {
+        setDnsServers("not-an-ip");
+      } catch (thrown) {
+        return thrown;
+      }
+    })();
+    expect(describeConnectionError(error)).toContain("DNS_SERVERS is not valid");
+  });
+
   it("recognises a real format error from the database driver", async () => {
     // A port is not allowed here, so this fails before any network request
     const error = await connectDatabase("mongodb+srv://user:pass@host.example.com:27017").catch((e) => e);

@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import { isProduction } from "../config/settings.js";
 
 const SEVEN_DAYS_IN_SECONDS = 7 * 24 * 60 * 60;
 
@@ -8,7 +9,7 @@ function cookieOptions() {
   return {
     httpOnly: true, // JavaScript in the browser cannot read the cookie
     sameSite: "lax", // Other websites cannot send it with their POST requests
-    secure: process.env.NODE_ENV === "production", // Only sent over HTTPS
+    secure: isProduction(), // Only sent over HTTPS. Local development uses plain http.
   };
 }
 

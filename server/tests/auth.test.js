@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 import request from "supertest";
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import app from "../src/app.js";
 import { authLimitStore } from "../src/middleware/rateLimit.js";
 import User from "../src/models/User.js";
@@ -51,6 +51,15 @@ describe("register", () => {
     } finally {
       process.env.NODE_ENV = original;
     }
+  });
+
+  it("uses a Secure cookie on Vercel's live and preview sites", async () => {
+    for (const vercelEnv of ["production", "preview"]) {
+      vi.stubEnv("VERCEL_ENV", vercelEnv);
+      const res = await register({ ...ada, email: `${vercelEnv}@example.com` });
+      expect(res.headers["set-cookie"][0]).toContain("Secure");
+    }
+    vi.unstubAllEnvs();
   });
 
   it("stores the password only as a hash and does not load it by default", async () => {

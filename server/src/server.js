@@ -1,45 +1,19 @@
+// Runs the API on your own computer. On Vercel, api/index.js runs the same app instead.
 import app from "./app.js";
-import {
-  connectDatabase,
-  describeConnectionError,
-  disconnectDatabase,
-  setDnsServers,
-} from "./config/db.js";
-import GithubCache from "./models/GithubCache.js";
-import Scan from "./models/Scan.js";
-import Task from "./models/Task.js";
-import User from "./models/User.js";
+import { connectOnce, describeConnectionError, disconnectDatabase } from "./config/db.js";
+import { findSettingProblems } from "./config/settings.js";
 
 const port = process.env.PORT || 5000;
-const uri = process.env.MONGODB_URI;
-const jwtSecret = process.env.JWT_SECRET;
 
-if (!uri) {
-  console.error("MONGODB_URI is missing. Add it to server/.env (see .env.example).");
+const problems = findSettingProblems(process.env);
+if (problems.length) {
+  for (const problem of problems) console.error(`${problem} Add it to server/.env (see .env.example).`);
   process.exit(1);
 }
 
-if (!jwtSecret || jwtSecret.length < 32) {
-  console.error("JWT_SECRET must have at least 32 characters. Add it to server/.env (see .env.example).");
-  process.exit(1);
-}
-
-if (!process.env.GITHUB_TOKEN) {
-  console.error("GITHUB_TOKEN is missing. Add it to server/.env (see .env.example).");
-  process.exit(1);
-}
-
+// Connect before accepting requests, so a wrong setting shows up straight away
 try {
-  setDnsServers(process.env.DNS_SERVERS);
-} catch (error) {
-  console.error(error.message);
-  process.exit(1);
-}
-
-try {
-  await connectDatabase(uri);
-  // Wait until the database rules (unique emails and tasks, cache expiry) are ready before accepting requests
-  await Promise.all([User.init(), GithubCache.init(), Scan.init(), Task.init()]);
+  await connectOnce();
   console.log("Database connected");
 } catch (error) {
   console.error(`Could not connect to the database. ${describeConnectionError(error)}`);

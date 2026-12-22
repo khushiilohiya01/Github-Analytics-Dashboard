@@ -5,21 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DevScope</title>
     <meta name="description" content="Score any public GitHub profile out of 100 and see what would improve it." />
-    <script>
-      // Runs before the page is drawn, so the wrong theme never flashes up.
-      // A saved choice wins; otherwise follow the system setting.
-      (function () {
-        var saved = null;
-        try {
-          saved = localStorage.getItem("devscope-theme");
-        } catch (error) {
-          // Browser storage is blocked, so there is no saved choice
-        }
-        var prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
-        var isDark = saved ? saved === "dark" : prefersDark;
-        document.documentElement.dataset.theme = isDark ? "dark" : "light";
-      })();
-    </script>
+    <!-- Sets the theme before the page is drawn, so the wrong theme never flashes up -->
+    <script src="/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
