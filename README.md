@@ -123,7 +123,7 @@ I also wanted the tasks to be honest. There's no button to tick a task off. Only
 
 ## AI development experience
 
-I planned each step, used AI coding tools to implement it, and reviewed, tested and checked the results myself. Code0 was used for the four tasks below, and Claude Code for the other implementation steps.
+I planned each step, used AI coding tools to implement it, and reviewed, tested and checked the results myself. The four activities below are the ones where I used Code0.
 
 **Understanding the scan flow.** I wanted to understand how a scan works from the route to the score, so I asked Code0 to explain it, and it traced the files in order. I then read `server/src/scoring/score.js` myself and confirmed the weights 0.30, 0.35, 0.20 and 0.15 and the Standout threshold of 85. That way I understood the flow before changing it.
 
