@@ -140,6 +140,19 @@ describe("the dashboard", () => {
     expect(screen.getByRole("button", { name: "Scan now" }).disabled).toBe(false);
   });
 
+  it("shows no score changes when the scans used different scoring rules", async () => {
+    serveDashboard(server, {
+      user: tracker,
+      scans: [makeScan("s2", 45, "2026-12-02T10:00:00.000Z"), makeScan("s1", 40, undefined, 1)],
+    });
+    await openDashboard();
+
+    const history = within(historySection());
+    expect(history.getByText(/can't be compared with each other/)).toBeTruthy();
+    expect(history.getByRole("cell", { name: "Unknown" })).toBeTruthy();
+    expect(history.queryByText("+5 points")).toBeNull();
+  });
+
   it("gives no way to complete a task by hand", async () => {
     const doneBio = { ...bio, status: "completed", current: 1, completedAt: "2026-12-01T10:00:00.000Z" };
     serveDashboard(server, { user: tracker, scans: [makeScan("s1", 45)], tasks: [readmes, doneBio] });

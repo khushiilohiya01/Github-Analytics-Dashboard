@@ -6,7 +6,7 @@ const UNREACHABLE = "The server can't be reached right now. Please try again in 
 const USERNAME = /^(?=.{1,39}$)[a-z\d]+(-[a-z\d]+)*$/i;
 
 // "message" can be shown to the visitor. "fields" holds messages for form fields.
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(message, status, fields = {}) {
     super(message);
     this.status = status;
@@ -75,16 +75,6 @@ export function createScan() {
   return request("/scans", { method: "POST" });
 }
 
-// Scores can only be compared when the same scoring rules made them. The scan list leaves out the
-// version of the rules, but versions only go up, so checking the newest and oldest scan is enough.
-async function haveSameScoring(scans, signal) {
-  if (scans.length < 2) return true;
-  const [newest, oldest] = await Promise.all(
-    [scans[0], scans.at(-1)].map(({ id }) => request(`/scans/${id}`, { signal })),
-  );
-  return newest.scan.scoringVersion === oldest.scan.scoringVersion;
-}
-
 // Everything the dashboard shows. The user is loaded again too, because another
 // browser tab may have changed the tracked profile or logged in as someone else.
 export async function getDashboard(signal) {
@@ -93,5 +83,7 @@ export async function getDashboard(signal) {
     request("/scans", { signal }),
     request("/tasks", { signal }),
   ]);
-  return { user, scans, tasks, isComparable: await haveSameScoring(scans, signal) };
+  // Scores can only be compared when the same scoring rules made them
+  const isComparable = scans.every((scan) => scan.scoringVersion === scans[0].scoringVersion);
+  return { user, scans, tasks, isComparable };
 }

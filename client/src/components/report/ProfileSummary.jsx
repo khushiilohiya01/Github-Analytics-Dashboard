@@ -1,5 +1,5 @@
 import { formatDate, formatDateTime } from "../../utils/format.js";
-import ScoreRing from "./ScoreRing.jsx";
+import ScoreRing from "../common/ScoreRing.jsx";
 
 export default function ProfileSummary({ report }) {
   const { profile, metrics } = report;

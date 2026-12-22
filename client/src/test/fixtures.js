@@ -2,16 +2,26 @@
 import { ok } from "./fakeServer.js";
 
 const BREAKDOWN = { activity: 50, documentation: 50, presentation: 50, popularity: 50 };
+const SCORING_VERSION = 2; // The server's current version
+
+// The same levels as the server's getLevel()
+function levelFor(score) {
+  if (score >= 85) return "Standout";
+  if (score >= 70) return "Strong";
+  if (score >= 55) return "Rising";
+  if (score >= 35) return "Growing";
+  return "Getting started";
+}
 
 export function makeUser(details = {}) {
   return { id: "user-1", name: "Ada Lovelace", email: "ada@example.com", ...details };
 }
 
-export function makeReport(username, { score = 72, name = null, scoringVersion = 1 } = {}) {
+export function makeReport(username, { score = 72, name = null } = {}) {
   return {
-    scoringVersion,
+    scoringVersion: SCORING_VERSION,
     score,
-    level: "Developing",
+    level: levelFor(score),
     scannedAt: "2026-12-01T10:00:00.000Z",
     truncated: false,
     profile: {
@@ -32,8 +42,8 @@ export function makeReport(username, { score = 72, name = null, scoringVersion =
   };
 }
 
-export function makeScan(id, score, scannedAt = "2026-12-01T10:00:00.000Z") {
-  return { id, score, level: "Developing", breakdown: BREAKDOWN, scannedAt };
+export function makeScan(id, score, scannedAt = "2026-12-01T10:00:00.000Z", scoringVersion = SCORING_VERSION) {
+  return { id, scoringVersion, score, level: levelFor(score), breakdown: BREAKDOWN, scannedAt };
 }
 
 export function makeTask(id, title, status = "open") {
@@ -51,12 +61,9 @@ export function makeTask(id, title, status = "open") {
   };
 }
 
-// The answers the dashboard loads. Every scan uses scoring version 1 unless "versions" says otherwise.
-export function serveDashboard(server, { user, scans = [], tasks = [], versions = {} }) {
+// The answers the dashboard loads
+export function serveDashboard(server, { user, scans = [], tasks = [] }) {
   server.on("GET /api/auth/me", ok({ user }));
   server.on("GET /api/scans", ok({ scans }));
   server.on("GET /api/tasks", ok({ tasks }));
-  for (const { id } of scans) {
-    server.on(`GET /api/scans/${id}`, ok({ scan: { id, scoringVersion: versions[id] ?? 1 } }));
-  }
 }

@@ -2,7 +2,8 @@ import { formatChange } from "../../utils/format.js";
 
 function describeChange({ isFirst, scoreChange }) {
   if (isFirst) return "First scan";
-  // The server sends null when the two scores were made with different rules
+  // The server also sends null for a first scan, which is handled above.
+  // Here it means that the two scores were made with different scoring rules.
   if (scoreChange === null) return "The scoring rules have changed, so this can't be compared with your last scan";
   return formatChange(scoreChange);
 }

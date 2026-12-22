@@ -48,11 +48,12 @@ export async function listScans(req, res) {
   const scans = await Scan.find({ user, username })
     .sort(NEWEST_FIRST)
     .limit(HISTORY_SIZE)
-    .select("score level breakdown scannedAt")
+    .select("scoringVersion score level breakdown scannedAt")
     .lean();
   res.json({
-    scans: scans.map(({ _id, score, level, breakdown, scannedAt }) => ({
+    scans: scans.map(({ _id, scoringVersion, score, level, breakdown, scannedAt }) => ({
       id: _id,
+      scoringVersion,
       score,
       level,
       breakdown,

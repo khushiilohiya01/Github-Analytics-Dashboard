@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { formatDateTime } from "../../utils/format.js";
 import ErrorMessage from "../common/ErrorMessage.jsx";
 import RetryButton from "../common/RetryButton.jsx";
-import ScoreRing from "../report/ScoreRing.jsx";
+import ScoreRing from "../common/ScoreRing.jsx";
 import ScanResult from "./ScanResult.jsx";
 import TrackForm from "./TrackForm.jsx";
 

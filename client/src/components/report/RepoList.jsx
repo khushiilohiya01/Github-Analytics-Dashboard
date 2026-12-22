@@ -1,6 +1,6 @@
 import { useState } from "react";
 import RepoItem from "./RepoItem.jsx";
-import Section from "./Section.jsx";
+import Section from "../common/Section.jsx";
 
 const NO_LANGUAGE = "No language";
 const languageOf = (repo) => repo.language ?? NO_LANGUAGE;

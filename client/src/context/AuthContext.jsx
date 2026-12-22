@@ -14,20 +14,21 @@ async function checkLogin() {
   }
 }
 
-// Someone may log in before the check finishes, so never replace a "ready" status
-const applyCheck = (result) => (current) => (current.status === "ready" ? current : result);
-
 // status is "loading" until we know who is logged in, then "ready" or "unknown"
 export function AuthProvider({ children }) {
   const [auth, setAuth] = useState({ status: "loading", user: null });
 
+  // Someone may log in before the check finishes, so a "ready" status is never replaced
+  function applyCheck(result) {
+    setAuth((current) => (current.status === "ready" ? current : result));
+  }
+
   useEffect(() => {
-    checkLogin().then((result) => setAuth(applyCheck(result)));
+    checkLogin().then(applyCheck);
   }, []);
 
   async function retry() {
-    const result = await checkLogin();
-    setAuth(applyCheck(result));
+    applyCheck(await checkLogin());
   }
 
   async function register(details) {

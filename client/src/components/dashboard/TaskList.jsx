@@ -1,5 +1,5 @@
 import { formatDate, formatPoints } from "../../utils/format.js";
-import Section from "../report/Section.jsx";
+import Section from "../common/Section.jsx";
 
 // Only shown once there is a scan. The server sends open tasks first, with the most points at the top.
 export default function TaskList({ tasks }) {

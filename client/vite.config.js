@@ -9,7 +9,7 @@ export default defineConfig({
       "/api": "http://localhost:5000",
     },
   },
-  // Only read by Vitest. The build bundles what main.jsx imports, so test files never reach it.
+  // Settings for the client tests (Vitest)
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.js",

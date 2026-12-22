@@ -1,4 +1,4 @@
-import Breakdown from "./Breakdown.jsx";
+import Breakdown from "../common/Breakdown.jsx";
 import CheckList from "./CheckList.jsx";
 import Languages from "./Languages.jsx";
 import ProfileSummary from "./ProfileSummary.jsx";

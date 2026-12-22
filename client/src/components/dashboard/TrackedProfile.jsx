@@ -1,7 +1,7 @@
 import { useDashboard } from "../../hooks/useDashboard.js";
 import ErrorMessage from "../common/ErrorMessage.jsx";
 import RetryButton from "../common/RetryButton.jsx";
-import Breakdown from "../report/Breakdown.jsx";
+import Breakdown from "../common/Breakdown.jsx";
 import ScanHistory from "./ScanHistory.jsx";
 import ScanPanel from "./ScanPanel.jsx";
 import TaskList from "./TaskList.jsx";

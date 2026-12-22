@@ -1,5 +1,5 @@
 import { formatPoints } from "../../utils/format.js";
-import Section from "./Section.jsx";
+import Section from "../common/Section.jsx";
 
 const MAX_DETAIL_LENGTH = 240;
 

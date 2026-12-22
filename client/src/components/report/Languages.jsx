@@ -1,4 +1,4 @@
-import Section from "./Section.jsx";
+import Section from "../common/Section.jsx";
 
 const MAX_SHOWN = 6; // There are six language colours in tokens.css
 

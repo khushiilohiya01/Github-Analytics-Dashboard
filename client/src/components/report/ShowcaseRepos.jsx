@@ -1,5 +1,5 @@
 import RepoItem from "./RepoItem.jsx";
-import Section from "./Section.jsx";
+import Section from "../common/Section.jsx";
 
 function getQualities(repo) {
   const qualities = [

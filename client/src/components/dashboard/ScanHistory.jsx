@@ -1,5 +1,5 @@
 import { formatChange, formatDateTime } from "../../utils/format.js";
-import Section from "../report/Section.jsx";
+import Section from "../common/Section.jsx";
 import ScoreHistoryChart from "./ScoreHistoryChart.jsx";
 
 const MAX_SCANS = 50; // The server sends at most this many

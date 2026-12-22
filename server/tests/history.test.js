@@ -245,7 +245,16 @@ describe("history", () => {
     const scans = await ada.scans();
 
     expect(scans.map((scan) => scan.score)).toEqual(Array.from({ length: 50 }, (_, i) => 50 - i));
-    expect(Object.keys(scans[0])).toEqual(["id", "score", "level", "breakdown", "scannedAt"]);
+    expect(Object.keys(scans[0])).toEqual(["id", "scoringVersion", "score", "level", "breakdown", "scannedAt"]);
+  });
+
+  it("includes the scoring version of each scan, so the client can tell which scores compare", async () => {
+    await Scan.insertMany([savedScan(1), { ...savedScan(2), scoringVersion: 3 }]);
+
+    expect((await ada.scans()).map((scan) => [scan.score, scan.scoringVersion])).toEqual([
+      [2, 3],
+      [1, 2],
+    ]);
   });
 
   it.each(["1", "twelve-chars", "z".repeat(24), `${MISSING_ID}0`])("rejects the id %s", async (id) => {
