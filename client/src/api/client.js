@@ -14,12 +14,13 @@ class ApiError extends Error {
   }
 }
 
-async function request(path, { method = "GET", body, signal } = {}) {
+async function request(path, { method = "GET", body, signal, cache } = {}) {
   let res;
   try {
     res = await fetch(`/api${path}`, {
       method,
       signal,
+      cache,
       credentials: "include", // Send the login cookie
       headers: body && { "Content-Type": "application/json" },
       body: body && JSON.stringify(body),
@@ -46,7 +47,8 @@ export async function getProfileReport(username, signal) {
 // Returns the logged-in user, or null when nobody is logged in
 export async function getCurrentUser() {
   try {
-    return (await request("/auth/me")).user;
+    // "no-store" makes every check ask the server, never reuse a stored answer
+    return (await request("/auth/me", { cache: "no-store" })).user;
   } catch (error) {
     if (error.status === 401) return null;
     throw error;

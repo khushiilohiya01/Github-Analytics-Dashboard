@@ -3,6 +3,7 @@
   "installCommand": "cd client && npm ci && cd ../server && npm ci --omit=dev",
   "buildCommand": "cd client && npm run build",
   "outputDirectory": "client/dist",
+  "regions": ["bom1"],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/(.*)", "destination": "/index.html" }

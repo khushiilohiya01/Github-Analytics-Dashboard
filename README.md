@@ -4,7 +4,9 @@ DevScope scores a public GitHub profile out of 100 and lists what would improve 
 
 ## Quick look
 
-**Live demo:** PLACEHOLDER (add the Vercel URL after deployment)
+**Live demo:** https://devscope-mauve.vercel.app
+
+The first request after a quiet period can take a few seconds while the server starts.
 
 - Search any GitHub username to see its score, what it is based on, and which fixes are worth the most points.
 - Sign up to track a profile and save each scan.
@@ -125,7 +127,7 @@ Any other `/api` route returns a JSON 404. If the database cannot be reached, ro
 
 ### Running on Vercel
 
-Vercel serves the built React site from `client/dist` as static files. Every `/api/*` request goes to one function, `api/index.js`, which runs the same Express app as local development. Any other path loads `index.html`, so refreshing a page such as `/dashboard` works. The function connects to MongoDB on its first request and reuses that connection.
+Vercel serves the built React site from `client/dist` as static files. Every `/api/*` request goes to one function, `api/index.js`, which runs the same Express app as local development. Any other path loads `index.html`, so refreshing a page such as `/dashboard` works. The function connects to MongoDB on its first request and reuses that connection. It runs in the Mumbai region (`bom1`, set in `vercel.json`) to sit next to the database.
 
 ## How scoring works
 
@@ -171,8 +173,8 @@ You need:
 - A GitHub token that can read public data: a fine-grained token with public repository read-only access, or a classic token with no scopes
 
 ```bash
-git clone <PLACEHOLDER: repository URL>
-cd <PLACEHOLDER: folder name>
+git clone https://github.com/khushiilohiya01/Github-Analytics-Dashboard.git
+cd Github-Analytics-Dashboard
 cd server
 npm install
 cp .env.example .env
@@ -245,15 +247,17 @@ MongoDB Atlas: Vercel functions have no fixed IP addresses, so the cluster's Net
 
 ## Screenshots and demo
 
-**Live demo:** PLACEHOLDER (add the Vercel URL after deployment)
+**Live demo:** https://devscope-mauve.vercel.app
+
+The first request after a quiet period can take a few seconds while the server starts.
 
 | | |
 |---|---|
-| Home | ![Home page](docs/screenshots/home.png) PLACEHOLDER |
-| Report | ![Profile report](docs/screenshots/report.png) PLACEHOLDER |
-| Dashboard | ![Dashboard](docs/screenshots/dashboard.png) PLACEHOLDER |
-| Completed tasks | ![Tasks completed by a scan](docs/screenshots/tasks-completed.png) PLACEHOLDER |
-| History chart | ![Score history chart](docs/screenshots/history-chart.png) PLACEHOLDER |
+| Home | ![Home page](docs/screenshots/home.png) |
+| Report | ![Profile report](docs/screenshots/report.png) |
+| Dashboard | ![Dashboard](docs/screenshots/dashboard.png) |
+| Completed tasks | ![Tasks completed by a scan](docs/screenshots/tasks-completed.png) |
+| History chart | ![Score history chart](docs/screenshots/history-chart.png) |
 
 A short demo path:
 1. Open the live demo and search for any public GitHub username. Read the score, the breakdown and the checks.
@@ -274,11 +278,12 @@ A short demo path:
 - GitHub errors, rate limits, timeouts and paging
 - every scoring rule, level and points calculation
 
-**Client (Vitest, React Testing Library and jsdom):** 27 tests in 6 files. They cover:
+**Client (Vitest, React Testing Library and jsdom):** 31 tests in 7 files. They cover:
 - search, including errors and a slow older search
 - login and sign-up, field errors and safe return links
 - the dashboard: tracking, scans, completed and reopened tasks, failed scans and mixed scoring versions
 - logout
+- the login check retrying once after a server error, while a 401 still means logged out
 - the score history chart's calculations
 
 **What is faked:**
