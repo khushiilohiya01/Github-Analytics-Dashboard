@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-// The script in index.html picks the first theme, before React starts
+// client/public/theme.js picks the first theme, before React starts
 export function useTheme() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme);
 
